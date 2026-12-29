@@ -1,0 +1,22 @@
+module tb_mod3;
+    reg  [7:0] x;        // input we give
+    wire [1:0] r;        // output we check
+    integer i, errors, expected;
+
+    mod3 #(.WIDTH(8)) dut (.x(x), .r(r));
+
+    initial begin
+        errors = 0;
+        for (i = 0; i < 256; i = i + 1) begin
+            x = i;
+            #1;                              // wait for output
+            expected = i - (i / 3) * 3;      // your chocolate method
+          if (r !== expected) begin          // fill this
+                $display("FAIL: x=%0d r=%0d expected=%0d", i, r, expected);
+                errors = errors + 1;
+            end
+        end
+        $display("Tests = 256, Errors = %0d", errors);
+        $finish;
+    end
+endmodule
