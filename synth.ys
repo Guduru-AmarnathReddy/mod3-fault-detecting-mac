@@ -1,0 +1,11 @@
+read_verilog rtl/mod3.v rtl/mac_core.v rtl/residue_checker.v rtl/mac_safe.v
+design -save all
+
+synth -top mac_core -flatten
+stat
+ltp -noff
+
+design -load all
+synth -top mac_safe -flatten
+stat
+ltp -noff
