@@ -37,3 +37,17 @@ An 8-bit multiply-accumulate unit in Verilog that flags errors using a small mod
 
 ## Author
 Guduru Amarnath Reddy, 3rd year B.Tech (ECE)
+
+## How to run
+Simulation (Icarus Verilog), fault injection:
+```
+iverilog -g2012 -o sim rtl/mod3.v rtl/mac_core.v rtl/residue_checker.v rtl/mac_safe.v tb/tb_fault.v
+vvp sim
+```
+For other tests, replace `tb/tb_fault.v` with another file from `tb`.
+
+Synthesis (Yosys):
+```
+pip install yowasp-yosys
+yowasp-yosys -s synth.ys
+```
